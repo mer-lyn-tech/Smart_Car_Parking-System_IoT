@@ -173,7 +173,9 @@ Example:
 ## 👨‍💻 Contributors
 
 - Merlyn Antony
-- Team Members
+- Sneha Nixon
+- Niveditha Ajay
+- Kevin C Shaju
 
 ---
 
