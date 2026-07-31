@@ -1,52 +1,188 @@
-#include <Wire.h> 
-#include <LiquidCrystal_I2C.h>
-LiquidCrystal_I2C lcd(0x27,16,2);   
-#include <Servo.h> 
-Servo myservo;
-int IR1 = 2;
-int IR2 = 3;
-int Slot = 4;           //Total number of parking Slots
-int flag1 = 0;
-int flag2 = 0;
-void setup() {
-  Serial.begin(9600); 
-    lcd.init(); //initialize the lcd
-    lcd.backlight(); //open the backlight
-pinMode(IR1, INPUT);
-pinMode(IR2, INPUT);
-myservo.attach(4);
-myservo.write(100);
-lcd.setCursor (0,0);
-lcd.print("     ARDUINO    ");
-lcd.setCursor (0,1);
-lcd.print(" PARKING SYSTEM ");
-delay (2000);
-lcd.clear();  
-}
-void loop(){ 
-if(digitalRead (IR1) == LOW && flag1==0){
-if(Slot>0){flag1=1;
-if(flag2==0){myservo.write(0); Slot = Slot-1;}
-}else{
-lcd.setCursor (0,0);
-lcd.print("    SORRY :(    ");  
-lcd.setCursor (0,1);
-lcd.print("  Parking Full  "); 
-delay (3000);
-lcd.clear(); 
-}
-}
-if(digitalRead (IR2) == LOW && flag2==0){flag2=1;
-if(flag1==0){myservo.write(0); Slot = Slot+1;}
-}
-if(flag1==1 && flag2==1){
-delay (1000);
-myservo.write(100);
-flag1=0, flag2=0;
-}
-lcd.setCursor (0,0);
-lcd.print("    WELCOME!    ");
-lcd.setCursor (0,1);
-lcd.print("Slot Left: ");
-lcd.print(Slot);
-}
+# 🚗 Smart Parking System
+
+A Smart Parking System is an IoT-based solution that helps drivers find available parking spaces in real time while reducing traffic congestion and improving parking management. The system uses sensors to detect vehicle occupancy and updates the parking status through a cloud-connected application.
+
+---
+
+## 📌 Features
+
+- Real-time parking slot monitoring
+- Automatic vehicle detection
+- Live parking availability updates
+- User-friendly dashboard/mobile app
+- Cloud data storage
+- Notifications for available parking spaces
+- Efficient parking management
+- Reduced traffic congestion
+
+---
+
+## 🛠️ Technologies Used
+
+### Hardware
+- ESP32 / Arduino Uno
+- Ultrasonic Sensors
+- IR Sensors (Optional)
+- LEDs (Red & Green)
+- Servo Motor (Automatic Gate)
+- Breadboard & Jumper Wires
+- Power Supply
+
+### Software
+- Arduino IDE
+- Flutter (Mobile App)
+- Firebase Realtime Database / Firestore
+- MQTT (Optional)
+- Git & GitHub
+
+---
+
+## 📂 Project Structure
+
+```
+Smart-Parking-System/
+│
+├── Arduino/
+│   ├── SmartParking.ino
+│
+├── Flutter_App/
+│   ├── lib/
+│   ├── assets/
+│   └── pubspec.yaml
+│
+├── Images/
+│
+├── Documentation/
+│
+├── README.md
+└── LICENSE
+```
+
+---
+
+## ⚙️ Working
+
+1. Ultrasonic sensors continuously monitor each parking slot.
+2. The ESP32 reads sensor values.
+3. Slot occupancy is determined based on sensor distance.
+4. Parking status is uploaded to Firebase.
+5. The Flutter application displays available and occupied slots in real time.
+6. If implemented, the servo motor automatically opens the gate when access is granted.
+
+---
+
+## 📱 Mobile Application
+
+The Flutter application provides:
+
+- Live parking slot status
+- Available parking count
+- Occupied parking count
+- Easy-to-use interface
+- Real-time Firebase synchronization
+
+---
+
+## 🔄 System Workflow
+
+```
+Vehicle
+   ↓
+Ultrasonic Sensor
+   ↓
+ESP32
+   ↓
+Wi-Fi
+   ↓
+Firebase
+   ↓
+Flutter Application
+   ↓
+User
+```
+
+---
+
+## 🚀 Installation
+
+### Clone the repository
+
+```bash
+git clone https://github.com/yourusername/smart-parking-system.git
+```
+
+### Arduino
+
+- Open the Arduino sketch.
+- Install the ESP32 board package.
+- Install required libraries.
+- Upload the code to the ESP32.
+
+### Firebase
+
+- Create a Firebase project.
+- Enable Firestore or Realtime Database.
+- Update Firebase credentials in the Flutter app.
+
+### Flutter
+
+```bash
+flutter pub get
+flutter run
+```
+
+---
+
+## 📊 Future Enhancements
+
+- QR Code-based parking entry
+- Number Plate Recognition (ANPR)
+- Online parking reservation
+- Payment gateway integration
+- AI-based parking prediction
+- Navigation to nearest available slot
+- Parking analytics dashboard
+
+---
+
+## 🎯 Applications
+
+- Shopping Malls
+- Hospitals
+- Airports
+- Smart Cities
+- Colleges
+- Office Buildings
+- Residential Apartments
+
+---
+
+## 📸 Screenshots
+
+Add project screenshots here.
+
+Example:
+
+- Circuit Diagram
+- Hardware Setup
+- Flutter Dashboard
+- Firebase Database
+
+---
+
+## 👨‍💻 Contributors
+
+- Merlyn Antony
+- Team Members
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+---
+
+## ⭐ Support
+
+If you found this project useful, please give it a ⭐ on GitHub!
